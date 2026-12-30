@@ -10,12 +10,11 @@ Menu and WhatsApp ordering website. Plain HTML, CSS and JavaScript, no build ste
 - `assets/party.js`: the biryani handi, the thali clock, the dining table and the wok
 
 ## 31 December packages
-They are in `PARTY` at the top of `assets/menu.js`. They disappear by themselves at 1 am on 1 January 2027.
+They are in `PARTY` at the top of `assets/menu.js`. They disappear by themselves when the shop closes, 11:30 pm on 31 December 2026.
 The usual price is added up from the menu, so the saving shown is always true.
 
-## Before going live
-1. In `assets/menu.js`, fill in the WhatsApp number, phone, timings, address and map link, and set `demo` to `false`.
-2. In `index.html`, remove the `noindex` line so Google can list the site.
-3. Print the table cards from the live website, so the QR codes carry the right address.
+## Live since 30 December 2026
+Orders go to the WhatsApp number in `assets/menu.js`. Still to add there: `address` and `mapLink`.
+After changing any file in `assets`, raise the `?v=` number in `index.html` so phones load the new version.
 
 Fonts: Shrikhand and Mukta (SIL Open Font License). QR codes: qrcode-generator (MIT).

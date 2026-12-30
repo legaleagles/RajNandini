@@ -147,14 +147,17 @@ $("form").onsubmit = e => {
 function whatsapp(msg) { open("https://wa.me/" + SHOP.whatsapp + "?text=" + encodeURIComponent(msg), "_blank", "noopener"); }
 
 /* Shop details */
-$("demo").hidden = !SHOP.demo;
 $("hint").textContent = SHOP.whatsapp
   ? "WhatsApp opens with your order typed in. Press send there. The restaurant will confirm it."
   : "Demo: WhatsApp asks you which chat to send to. Choose your own chat to see how the order looks.";
 const link = (href, text) => { const a = el("a", "", text); a.href = href; return a; };
-if (SHOP.phone) $("catering").append(link("tel:+" + SHOP.phone, "Call +" + SHOP.phone));
+const phone = SHOP.phone.replace(/^91(\d{5})(\d{5})$/, "$1 $2");
+const callLink = () => link("tel:+" + SHOP.phone, "Call " + phone);
+$("demo").hidden = false;
+if (!SHOP.demo) $("demo").replaceChildren(`Open ${SHOP.timings}. `, callLink());
+if (SHOP.phone) $("catering").append(callLink());
 else $("catering").textContent = "Phone number to be added.";
-$("visit").append(SHOP.timings || "Timings to be added.", el("br"), SHOP.address || "Address to be added.");
+$("visit").append(SHOP.timings || "Timings to be added.", el("br"), SHOP.address || (SHOP.demo ? "Address to be added." : "Call us for directions."));
 if (SHOP.mapLink) $("visit").append(el("br"), link(SHOP.mapLink, "Open in Google Maps"));
 
 /* A table QR opens the page with ?table=5 */

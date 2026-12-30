@@ -15,6 +15,7 @@ p{margin:0}
 button,input{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:3px solid var(--mirchi);outline-offset:2px}
+.demo a{color:var(--haldi);font-weight:700;white-space:nowrap}
 .demo{background:var(--wood);color:#fff;text-align:center;font-size:15px;padding:7px 16px}
 
 .table-tag{display:inline-block;background:var(--wood);color:#fff;font-weight:700;padding:4px 14px}
@@ -139,9 +140,9 @@ legend{font-weight:600;padding:0;margin-bottom:6px}
 #tableArt svg{display:block;width:100%;overflow:visible}
 .chair{animation:sit .3s backwards}
 @keyframes sit{from{opacity:0;transform:scale(1.25)}}
-#sizes{display:grid;grid-template-columns:repeat(7,1fr)}
+#sizes{display:grid;grid-template-columns:repeat(9,1fr)}
 #sizes input{position:absolute;opacity:0}
-#sizes span{display:grid;place-items:center;height:50px;border:2px solid var(--wood);margin-left:-2px;font-weight:700;font-size:20px;background:#fff;cursor:pointer}
+#sizes span{display:grid;place-items:center;height:50px;border:2px solid var(--wood);margin-left:-2px;font-weight:700;font-size:18px;background:#fff;cursor:pointer}
 #sizes label:first-child span{margin-left:0}
 #sizes input:checked+span{background:var(--wood);color:#fff}
 #sizes input:focus-visible+span{outline:3px solid var(--mirchi);position:relative}

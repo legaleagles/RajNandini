@@ -3,10 +3,10 @@
 
 const SHOP = {
   name: "Raj Nandini's Food Court",
-  demo: true,        // change to false when the owner is ready to take real orders
-  whatsapp: "",      // order number with 91 in front, digits only, e.g. "919876543210"
-  phone: "",         // number for calls and catering, same format
-  timings: "",       // e.g. "11 am to 11 pm, all days"
+  demo: false,       // change to false when the owner is ready to take real orders
+  whatsapp: "919052717222",      // order number with 91 in front, digits only, e.g. "919876543210"
+  phone: "919052717222",         // number for calls and catering, same format
+  timings: "12 noon to 11:30 pm",       // e.g. "11 am to 11 pm, all days"
   address: "",
   mapLink: ""        // Google Maps share link
 };
@@ -16,7 +16,7 @@ const SHOP = {
    The website works out the usual price from the menu and shows the saving.
    price: null shows "Ask for a price" instead. */
 const PARTY = {
-  until: "2027-01-01T01:00:00+05:30",
+  until: "2026-12-31T23:30:00+05:30",
   handiNote: "Please order handis by 5 pm on 31 December.",
   packs: [
     { name: "Midnight for Two", serves: 2, type: "n", price: 449,
@@ -29,6 +29,8 @@ const PARTY = {
     { name: "Party Handi 20", serves: 20, type: "n", price: 2669, handi: true, items: { "Chicken Dum Biryani": 20 } },
     { name: "Party Handi 30", serves: 30, type: "n", price: 3990, handi: true, items: { "Chicken Dum Biryani": 30 } },
     { name: "Party Handi 50", serves: 50, type: "n", price: 6649, handi: true, items: { "Chicken Dum Biryani": 50 } },
+    { name: "Party Handi 100", serves: 100, type: "n", price: null, handi: true, items: { "Chicken Dum Biryani": 100 } },
+    { name: "Party Handi 200", serves: 200, type: "n", price: null, handi: true, items: { "Chicken Dum Biryani": 200 } },
     { name: "Green Midnight for Two", serves: 2, type: "v", price: 469,
       items: { "Paneer 65": 1, "Veg Biryani": 2 } },
     { name: "Green Family Countdown", serves: 4, type: "v", price: 1139,
@@ -38,7 +40,9 @@ const PARTY = {
     { name: "Green Handi 10", serves: 10, type: "v", price: null, handi: true, items: { "Veg Biryani": 10 } },
     { name: "Green Handi 20", serves: 20, type: "v", price: null, handi: true, items: { "Veg Biryani": 20 } },
     { name: "Green Handi 30", serves: 30, type: "v", price: null, handi: true, items: { "Veg Biryani": 30 } },
-    { name: "Green Handi 50", serves: 50, type: "v", price: null, handi: true, items: { "Veg Biryani": 50 } }
+    { name: "Green Handi 50", serves: 50, type: "v", price: null, handi: true, items: { "Veg Biryani": 50 } },
+    { name: "Green Handi 100", serves: 100, type: "v", price: null, handi: true, items: { "Veg Biryani": 100 } },
+    { name: "Green Handi 200", serves: 200, type: "v", price: null, handi: true, items: { "Veg Biryani": 200 } }
   ]
 };
 

@@ -23,7 +23,7 @@ function tableSVG(n, dishes, handi) {
   s += `<circle cx="203" cy="207" r="148" fill="#3A1D0F" opacity=".25"/><circle cx="200" cy="200" r="148" fill="#7A431F"/><circle cx="200" cy="200" r="140" fill="#9A5A2E"/><path d="M75 160Q200 140 325 162M64 205Q200 190 336 208M80 252Q200 240 320 256" stroke="#7A431F" stroke-width="2.500" fill="none" opacity=".6"/>`;
   if (n <= 10) for (let i = 0; i < n; i++) s += `<g transform="rotate(${i / n * 360} 200 200)"><circle cx="200" cy="82" r="${n > 8 ? 17 : 20}" fill="url(#china)"/><circle cx="200" cy="82" r="${n > 8 ? 11 : 13}" fill="#fff"/></g>`;
   const put = (d, x, y, z) => { s += `<circle cx="${x + 2}" cy="${y + 4}" r="${z * .46}" fill="#000" opacity=".25"/><svg x="${x - z / 2}" y="${y - z / 2}" width="${z}" height="${z}" overflow="visible">${art(d)}</svg>`; };
-  if (handi) put(dishes[0], 200, 200, { 10: 130, 20: 170, 30: 205, 50: 245 }[n]);
+  if (handi) put(dishes[0], 200, 200, { 10: 130, 20: 170, 30: 205, 50: 245, 100: 255, 200: 262 }[n]);
   else { const k = dishes.length, z = k < 3 ? 88 : k < 5 ? 74 : 60, q = k < 3 ? 44 : k < 5 ? 48 : 56;
     dishes.forEach((d, i) => { const a = i / k * 6.283 - (k < 3 ? 0 : 1.57); put(d, 200 + Math.cos(a) * q, 200 + Math.sin(a) * q, z); }); }
   return `<svg viewBox="0 0 400 400">${s}</svg>`;
@@ -92,7 +92,7 @@ function startParty({ $, el, rs, byName, partyOn, whatsapp, veg, add }) {
     choose(Math.floor((Date.now() + 19800000) % DAY / 36e5) % 12);
 
     /* Table */
-    [2, 4, 8, 10, 20, 30, 50].forEach(n => {
+    [2, 4, 8, 10, 20, 30, 50, 100, 200].forEach(n => {
       const l = el("label"), i = el("input"); i.type = "radio"; i.name = "size"; i.value = n; i.checked = n === 4; i.onchange = lay;
       l.append(i, el("span", "", n)); $("sizes").append(l);
     });
@@ -113,7 +113,7 @@ function startParty({ $, el, rs, byName, partyOn, whatsapp, veg, add }) {
         btn.onclick = () => { add([p.name]); burst(btn); };
       } else {
         btn.textContent = "Ask for a price on WhatsApp";
-        btn.onclick = () => whatsapp(`${SHOP.demo ? "[Demo] " : ""}Hello ${SHOP.name}, what is the price of a veg biryani handi for ${n} people on 31 December?`);
+        btn.onclick = () => whatsapp(`${SHOP.demo ? "[Demo] " : ""}Hello ${SHOP.name}, what is the price of a ${type === "v" ? "veg" : "chicken dum"} biryani handi for ${n} people on 31 December?`);
       }
       if (p.handi) box.append(el("p", "small", PARTY.handiNote));
       box.append(btn);
