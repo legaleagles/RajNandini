@@ -7,8 +7,8 @@ const SHOP = {
   whatsapp: "919052717222",      // order number with 91 in front, digits only, e.g. "919876543210"
   phone: "919052717222",         // number for calls and catering, same format
   timings: "12 noon to 11:30 pm",       // e.g. "11 am to 11 pm, all days"
-  address: "",
-  mapLink: ""        // Google Maps share link
+  address: "Plot no. 402, Surekha Enclave, APR Nagar, Patancheru",
+  mapLink: "https://www.google.com/maps/search/?api=1&query=17.5431753%2C78.2726115&query_place_id=ChIJK4TlwAnzyzsRPDn3mwb_5Cs"        // Google Maps share link
 };
 
 /* 31 December packages. They switch off by themselves at "until" (India time).
@@ -29,8 +29,8 @@ const PARTY = {
     { name: "Party Handi 20", serves: 20, type: "n", price: 2669, handi: true, items: { "Chicken Dum Biryani": 20 } },
     { name: "Party Handi 30", serves: 30, type: "n", price: 3990, handi: true, items: { "Chicken Dum Biryani": 30 } },
     { name: "Party Handi 50", serves: 50, type: "n", price: 6649, handi: true, items: { "Chicken Dum Biryani": 50 } },
-    { name: "Party Handi 100", serves: 100, type: "n", price: null, handi: true, items: { "Chicken Dum Biryani": 100 } },
-    { name: "Party Handi 200", serves: 200, type: "n", price: null, handi: true, items: { "Chicken Dum Biryani": 200 } },
+    { name: "Party Handi 100", serves: 100, type: "n", price: 14000, handi: true, items: { "Chicken Dum Biryani": 100 } },
+    { name: "Party Handi 200", serves: 200, type: "n", price: 27000, handi: true, items: { "Chicken Dum Biryani": 200 } },
     { name: "Green Midnight for Two", serves: 2, type: "v", price: 469,
       items: { "Paneer 65": 1, "Veg Biryani": 2 } },
     { name: "Green Family Countdown", serves: 4, type: "v", price: 1139,

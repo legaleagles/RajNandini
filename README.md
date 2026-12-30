@@ -14,7 +14,7 @@ They are in `PARTY` at the top of `assets/menu.js`. They disappear by themselves
 The usual price is added up from the menu, so the saving shown is always true.
 
 ## Live since 30 December 2026
-Orders go to the WhatsApp number in `assets/menu.js`. Still to add there: `address` and `mapLink`.
+Orders go to the WhatsApp number in `assets/menu.js`.
 After changing any file in `assets`, raise the `?v=` number in `index.html` so phones load the new version.
 
 Fonts: Shrikhand and Mukta (SIL Open Font License). QR codes: qrcode-generator (MIT).
