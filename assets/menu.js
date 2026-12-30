@@ -1,0 +1,152 @@
+/* Raj Nandini's Food Court: shop details and menu.
+   This is the only file to edit for prices, dishes and shop details. */
+
+const SHOP = {
+  name: "Raj Nandini's Food Court",
+  demo: true,        // change to false when the owner is ready to take real orders
+  whatsapp: "",      // order number with 91 in front, digits only, e.g. "919876543210"
+  phone: "",         // number for calls and catering, same format
+  timings: "",       // e.g. "11 am to 11 pm, all days"
+  address: "",
+  mapLink: ""        // Google Maps share link
+};
+
+/* One dish per line: name | price | type
+   type: v = veg, e = egg, n = non-veg
+   Add "| sold out" at the end of a line to mark it sold out. */
+const MENU_TEXT = {
+"Veg starters": `
+Veg Manchurian | 150 | v
+Veg Manchurian Wet | 160 | v
+Gobi 65 | 160 | v
+Gobi Chilli | 160 | v
+Gobi Chilli Wet | 170 | v
+Gobi Manchurian | 160 | v
+Gobi Manchurian Wet | 170 | v
+Paneer 65 | 200 | v
+Paneer Chilli | 200 | v
+Paneer Manchurian | 200 | v
+Paneer Majestic | 220 | v
+Mushroom 65 | 200 | v
+Mushroom Chilli | 200 | v
+Mushroom Manchurian | 200 | v
+Mushroom Roast | 220 | v
+Mushroom Pepper | 220 | v`,
+"Non-veg starters": `
+Chicken 65 | 200 | n
+Chicken Chilli | 200 | n
+Chicken Chilli Wet | 220 | n
+Chicken Manchurian | 200 | n
+Chicken Manchurian Wet | 220 | n
+Chicken Lollipop | 240 | n
+Chicken Majestic | 220 | n
+Chicken 555 | 220 | n
+Chicken Dragon | 220 | n
+Chicken Garlic | 220 | n
+Chicken Ginger | 200 | n
+Chicken Pepper | 210 | n
+Chicken Roast | 210 | n
+Chicken Lemon | 210 | n
+Chicken Salt & Pepper | 220 | n
+Egg Manchurian | 180 | e
+Egg 65 | 190 | e
+Egg Chilli | 190 | e`,
+"Fried rice": `
+Jeera Rice | 180 | v
+Tomato Rice | 180 | v
+Veg Fried Rice | 130 | v
+Schezwan Veg Fried Rice | 150 | v
+Mixed Veg Fried Rice | 160 | v
+Veg Manchurian Fried Rice | 160 | v
+Gobi Fried Rice | 160 | v
+Paneer Fried Rice | 190 | v
+Mushroom Fried Rice | 190 | v
+Egg Fried Rice | 150 | e
+Double Egg Fried Rice | 160 | e
+Chicken Fried Rice | 170 | n
+Double Egg Chicken Fried Rice | 180 | n
+Schezwan Chicken Fried Rice | 190 | n`,
+"Noodles": `
+Veg Noodles | 130 | v
+Gobi Veg Noodles | 160 | v
+Veg Manchurian Noodles | 160 | v
+Mixed Veg Noodles | 160 | v
+Schezwan Veg Noodles | 150 | v
+Egg Noodles | 150 | e
+Double Egg Noodles | 160 | e
+Chicken Noodles | 170 | n
+Double Egg Chicken Noodles | 180 | n`,
+"Biryanis": `
+Veg Biryani | 160 | v
+Paneer Biryani | 210 | v
+Mushroom Biryani | 210 | v
+Kaju Biryani | 260 | v
+Egg Biryani | 140 | e
+Chicken Dum Biryani | 149 | n
+Chicken Fry Piece Biryani | 220 | n
+Chicken 65 Biryani | 260 | n
+Chicken Lollipop Biryani | 260 | n
+Boneless Chicken Biryani | 260 | n
+Chicken Mughlai Biryani | 260 | n`,
+"Tandoori": `
+Tandoori Chicken Full | 699 | n
+Tandoori Chicken Half | 370 | n
+Tangdi Chicken Full | 420 | n
+Tangdi Chicken Half | 210 | n
+Paneer Tikka | 300 | v
+Chicken Tikka | 340 | n
+Malai Kabab | 340 | n`,
+"Veg curries": `
+Dal Fry | 170 | v
+Dal Tadka | 190 | v
+Kadai Veg | 210 | v
+Veg Kolhapuri | 220 | v
+Tomato Curry | 190 | v
+Capsicum Masala | 190 | v
+Kaju Tomato | 260 | v
+Paneer Tikka Masala | 320 | v
+Kaju Paneer | 280 | v
+Paneer Butter Masala | 260 | v
+Mushroom Masala | 260 | v
+Kaju Curry | 300 | v
+Mixed Veg Curry | 200 | v
+Methi Chaman | 320 | v
+Paneer Shahi Kurma | 320 | v
+Kadai Paneer | 280 | v
+Malai Kofta | 320 | v`,
+"Non-veg curries": `
+Andhra Chicken Curry | 280 | n
+Butter Chicken | 300 | n
+Chicken Tikka Masala | 340 | n
+Chicken Mughlai | 320 | n
+Kadai Chicken | 300 | n
+Afghani Chicken | 320 | n
+Methi Chicken | 300 | n
+Punjabi Chicken | 340 | n
+Hyderabadi Chicken | 340 | n
+Chicken Kolhapuri | 320 | n
+Egg Curry | 190 | e
+Egg Bhurji | 180 | e
+Egg Kheema Curry | 200 | e
+Egg Masala | 180 | e`,
+"Rotis": `
+Tandoori Roti | 20 | v
+Phulka | 20 | v
+Plain Naan | 40 | v
+Butter Naan | 50 | v
+Methi Roti | 40 | v
+Garlic Naan | 60 | v
+Butter Roti | 25 | v
+Aloo Paratha | 100 | v
+Paneer Paratha | 120 | v
+Masala Kulcha | 120 | v`
+};
+
+const MENU = Object.entries(MENU_TEXT).map(([title, text]) => ({
+  title,
+  id: title.toLowerCase().replace(/[^a-z]+/g, "-"),
+  items: text.trim().split("\n").map(line => {
+    const [name, price, type, flag] = line.split("|").map(s => s.trim());
+    return { name, price: Number(price), type, soldOut: flag === "sold out" };
+  })
+}));

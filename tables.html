@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Table QR cards: Raj Nandini's Food Court</title>
+<link rel="stylesheet" href="assets/style.css">
+<style>
+body{padding:0}
+.ctl{max-width:760px;margin:auto;padding:24px 20px}
+.ctl h1{font-size:40px;margin-bottom:8px}
+.ctl .field{max-width:200px;margin-top:16px}
+.ctl .send{max-width:320px}
+#cards{max-width:760px;margin:auto;padding:0 20px 40px;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:20px}
+.card{background:var(--haldi);padding:18px;text-align:center;break-inside:avoid;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+.card h2{font-size:25px}.card h2 span{display:block;color:var(--mirchi)}
+.card svg{display:block;width:100%;height:auto;margin:12px 0;background:#fff}
+.card strong{font-size:24px;display:block;line-height:1.2}
+@media print{.ctl{display:none}#cards{padding:0;grid-template-columns:1fr 1fr}@page{size:A4;margin:12mm}}
+</style>
+</head>
+<body>
+<div class="ctl">
+  <h1>Table QR cards</h1>
+  <p>Print one card for each table. When a customer scans it, the menu opens with the table number filled in.</p>
+  <label class="field">Number of tables<input id="n" type="number" min="1" max="60" value="6"></label>
+  <button class="send" id="print">Print cards</button>
+</div>
+<div id="cards"></div>
+<script src="assets/qrcode.js"></script>
+<script>
+const base = location.href.split(/[?#]/)[0].replace(/tables(\.html)?$/, "");
+const n = document.getElementById("n");
+function draw() {
+  const count = Math.max(1, Math.min(60, parseInt(n.value) || 1));
+  document.getElementById("cards").innerHTML = Array.from({ length: count }, (_, i) => {
+    const qr = qrcode(0, "M"); qr.addData(base + "?table=" + (i + 1)); qr.make();
+    return `<div class="card"><h2>Raj Nandini's <span>Food Court</span></h2>${qr.createSvgTag({ cellSize: 4, margin: 16, scalable: true })}<strong>Table ${i + 1}</strong>Scan to see the menu and order</div>`;
+  }).join("");
+}
+n.oninput = draw; draw();
+document.getElementById("print").onclick = () => print();
+</script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Raj Nandini's Food Court: menu and orders</title>
+<meta name="description" content="Chinese, biryanis, rotis and curries. See the full menu and order on WhatsApp.">
+<meta name="robots" content="noindex"><!-- remove this line when the site goes live -->
+<meta name="theme-color" content="#FFC914">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23FFC914'/><path d='M4 15h24a12 11 0 0 1-24 0z' fill='%233A1D0F'/></svg>">
+<link rel="preload" href="assets/fonts/shrikhand.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<p class="demo" id="demo" hidden>Demo: orders do not reach the restaurant yet</p>
+
+<header class="board">
+  <div class="board-in">
+    <div class="board-text">
+      <h1>Raj Nandini's <span>Food Court</span></h1>
+      <p>Chinese, biryanis, rotis and curries. Pick your dishes and send the order on WhatsApp.</p>
+      <p class="table-tag" id="tableTag" hidden></p>
+    </div>
+    <svg class="wok" viewBox="0 0 320 250" aria-hidden="true">
+      <g fill="#C4261D"><path d="M92 238c-14-20 4-32 2-50 16 10 18 22 14 32 8-6 10-14 8-24 18 14 20 30 10 42z"/><path d="M150 242c-20-24 4-36 0-60 22 14 26 28 20 40 8-6 12-16 10-28 20 18 18 36 6 48z"/><path d="M212 238c-12-18 2-28 0-44 16 8 18 20 14 30 8-6 8-12 8-20 14 12 14 24 6 34z"/></g>
+      <g fill="none" stroke="#3A1D0F" stroke-width="13" stroke-linecap="round"><path d="M84 118C70 70 120 62 112 30M112 116c-14-46 42-52 30-92M142 116c-10-40 46-48 36-88M172 116c-4-40 44-40 38-78M202 118c4-34 36-36 34-62"/></g>
+      <g fill="none" stroke="#FFF" stroke-width="7" stroke-linecap="round"><path d="M84 118C70 70 120 62 112 30M112 116c-14-46 42-52 30-92M142 116c-10-40 46-48 36-88M172 116c-4-40 44-40 38-78M202 118c4-34 36-36 34-62"/></g>
+      <g stroke="#3A1D0F" stroke-width="3"><path d="M56 62c14-14 30-10 34-2-10 10-24 12-34 2z" fill="#1E7A3C"/><path d="M160 60c12-12 26-8 30 0-10 8-22 10-30 0z" fill="#1E7A3C"/><circle cx="66" cy="94" r="9" fill="#C4261D"/><circle cx="246" cy="82" r="10" fill="#C4261D"/><path d="M236 32l20-8 6 16-20 8z" fill="#FF8A00"/><path d="M130 82l18-6 5 14-18 6z" fill="#FF8A00"/></g>
+      <path d="M32 116h222c0 52-46 84-111 84S32 168 32 116z" fill="#3A1D0F"/>
+      <path d="M252 118l58-26" stroke="#3A1D0F" stroke-width="15" stroke-linecap="round"/>
+      <path d="M54 134c8 26 28 42 56 48" fill="none" stroke="#8A5A3C" stroke-width="6" stroke-linecap="round"/>
+    </svg>
+  </div>
+</header>
+
+<div class="tools">
+  <div class="tools-in">
+    <div class="find">
+      <input id="q" type="search" placeholder="Search a dish" aria-label="Search a dish" autocomplete="off">
+      <label class="veg"><input type="checkbox" id="vegOnly"><span><i class="mark v"></i>Veg only</span></label>
+    </div>
+    <nav id="nav" aria-label="Menu sections"></nav>
+  </div>
+</div>
+
+<main id="menu"></main>
+
+<section class="info">
+  <div class="info-in">
+    <div><h2>Catering</h2><p>We undertake all catering orders.</p><p id="catering"></p></div>
+    <div><h2>Visit us</h2><p id="visit"></p></div>
+  </div>
+</section>
+
+<button class="bar" id="bar" hidden><span id="barText"></span><strong>View order</strong></button>
+
+<dialog id="ticket" aria-labelledby="tTitle">
+  <form class="ticket" id="form" novalidate>
+    <div class="t-head"><h2 id="tTitle">Your order</h2><button type="button" id="close">Close</button></div>
+    <ul id="lines"></ul>
+    <p class="total"><span>Total</span><strong id="total"></strong></p>
+    <fieldset class="mode">
+      <legend>How would you like it?</legend>
+      <label><input type="radio" name="mode" value="Dine-in"><span>Dine-in</span></label>
+      <label><input type="radio" name="mode" value="Pickup" checked><span>Pickup</span></label>
+    </fieldset>
+    <label class="field" id="tableF" hidden>Table number<input id="table" inputmode="numeric" maxlength="4"></label>
+    <label class="field" id="timeF">Pickup time<input id="time" maxlength="40" placeholder="For example, 8:30 pm"></label>
+    <label class="field">Your name<input id="name" maxlength="60" autocomplete="name"></label>
+    <label class="field">Note for the kitchen (optional)<input id="note" maxlength="200" placeholder="For example, less spicy"></label>
+    <p class="err" id="err" role="alert"></p>
+    <button class="send">Send order on WhatsApp</button>
+    <p class="hint" id="hint"></p>
+  </form>
+</dialog>
+
+<script src="assets/menu.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
