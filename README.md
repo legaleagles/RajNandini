@@ -7,7 +7,7 @@ Menu and WhatsApp ordering website. Plain HTML, CSS and JavaScript, no build ste
 - `assets/menu.js`: **the only file to edit** for prices, dishes, sold-out items and shop details
 
 - `assets/art.js`: draws each dish from its name and section
-- `assets/party.js`: the thali clock, the dining table and the wok
+- `assets/party.js`: the biryani handi, the thali clock, the dining table and the wok
 
 ## 31 December packages
 They are in `PARTY` at the top of `assets/menu.js`. They disappear by themselves at 1 am on 1 January 2027.

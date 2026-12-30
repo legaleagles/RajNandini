@@ -7,7 +7,8 @@ const DEFS = `<svg width="0" height="0" style="position:absolute" aria-hidden="t
 <radialGradient id="shade" cx=".5" cy=".5" r=".5"><stop offset=".7" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".38"/></radialGradient>
 </defs></svg>`;
 
-function art(d) {
+/* art(dish, true) draws a biryani with far more detail, for big sizes */
+function art(d, big) {
   let seed = 7; for (const c of d.name) seed = (seed * 31 + c.charCodeAt(0)) % 233280;
   const R = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
   const pick = a => a[Math.floor(R() * a.length)];
@@ -49,7 +50,18 @@ function art(d) {
   const rim = `<circle cx="50" cy="50" r="39.500" fill="url(#shade)"/><path d="M20 34A34 34 0 0 1 40 18" stroke="#fff" stroke-opacity=".4" stroke-width="3" fill="none" stroke-linecap="round"/>`;
   let g;
 
-  if (sec === "Biryanis") {
+  if (sec === "Biryanis" && big) {
+    const rice = ["#FFF8E3", "#FFE9AE", "#FBC64A", "#FFF8E3", "#F08E1C", "#FFF1C9"];
+    const grain = n => Array.from({ length: n }, () => { const [x, y] = spot(37.5), a = R() * 3.14, l = 1.1 + R() * .7; return `<path d="M${f(x - Math.cos(a) * l)} ${f(y - Math.sin(a) * l)}Q${f(x + .4)} ${f(y - .5)} ${f(x + Math.cos(a) * l)} ${f(y + Math.sin(a) * l)}" stroke="${pick(rice)}"/>`; }).join("");
+    const curl = n => Array.from({ length: n }, () => { const [x, y] = spot(33); return at(x, y, R() * 360, .5, `<path d="M-6 0Q-3-6 1-1T7-2" stroke="#7A3510" stroke-width="2" fill="none" stroke-linecap="round"/>`); }).join("");
+    const dents = Array.from({ length: 44 }, (_, i) => { const t = i / 44 * 6.283; return `<circle cx="${f(50 + Math.cos(t) * 43)}" cy="${f(50 + Math.sin(t) * 43)}" r="1.300" fill="#83370F" fill-opacity=".45"/>`; }).join("");
+    const main = has("Lollipop", "Dum", "Fry Piece") ? [[36, 38, 200], [64, 36, -30], [68, 62, 40], [40, 66, 150]].map(([x, y, r]) => leg(x, y, r, .62)).join("") + chicken(52, 50, .8)
+      : piece ? [...ring(7, 23), [50, 50]].slice(1).map(([x, y]) => piece(x, y, .72)).join("") : ring(6, 21).map(([x, y], i) => (i % 2 ? capsi : tomato)(x, y, .6)).join("");
+    g = `<rect x="-3" y="41" width="12" height="18" rx="5" fill="url(#copper)"/><rect x="91" y="41" width="12" height="18" rx="5" fill="url(#copper)"/>` + pot("copper", "#D98A1E") + dents
+      + `<g stroke-width="1.050" stroke-linecap="round" fill="none">${grain(big === true ? 430 : big)}</g>` + main
+      + `<g stroke-width="1.050" stroke-linecap="round" fill="none">${grain(60)}</g>` + curl(14) + (piece || has("Dum") ? "" : bits(8, ["#3E9B3B", "#FF8A00"], 30))
+      + leaf(47, 27, .75) + leaf(27, 53, .7) + leaf(56, 72, .75) + leaf(75, 49, .65) + leaf(53, 43, .7) + rim;
+  } else if (sec === "Biryanis") {
     g = `<rect x="-1" y="42" width="10" height="16" rx="4" fill="url(#copper)"/><rect x="91" y="42" width="10" height="16" rx="4" fill="url(#copper)"/>` + pot("copper", "#E9A62B")
       + `<g stroke-width="2" stroke-linecap="round">${grains(95, ["#FFF6DC", "#FFE08A", "#F7B733", "#FFF6DC", "#EE8A1D"], 37)}</g>`
       + (piece ? pieces(5, 21, 1.05) : bits(12, ["#E0402A", "#3E9B3B", "#FF8A00"], 30)) + leaf(40, 32) + leaf(64, 66) + leaf(66, 36, .8) + rim;

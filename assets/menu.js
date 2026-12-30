@@ -46,6 +46,18 @@ const PARTY = {
    type: v = veg, e = egg, n = non-veg
    Add "| sold out" at the end of a line to mark it sold out. */
 const MENU_TEXT = {
+"Biryanis": `
+Veg Biryani | 160 | v
+Paneer Biryani | 210 | v
+Mushroom Biryani | 210 | v
+Kaju Biryani | 260 | v
+Egg Biryani | 140 | e
+Chicken Dum Biryani | 149 | n
+Chicken Fry Piece Biryani | 220 | n
+Chicken 65 Biryani | 260 | n
+Chicken Lollipop Biryani | 260 | n
+Boneless Chicken Biryani | 260 | n
+Chicken Mughlai Biryani | 260 | n`,
 "Veg starters": `
 Veg Manchurian | 150 | v
 Veg Manchurian Wet | 160 | v
@@ -107,18 +119,6 @@ Egg Noodles | 150 | e
 Double Egg Noodles | 160 | e
 Chicken Noodles | 170 | n
 Double Egg Chicken Noodles | 180 | n`,
-"Biryanis": `
-Veg Biryani | 160 | v
-Paneer Biryani | 210 | v
-Mushroom Biryani | 210 | v
-Kaju Biryani | 260 | v
-Egg Biryani | 140 | e
-Chicken Dum Biryani | 149 | n
-Chicken Fry Piece Biryani | 220 | n
-Chicken 65 Biryani | 260 | n
-Chicken Lollipop Biryani | 260 | n
-Boneless Chicken Biryani | 260 | n
-Chicken Mughlai Biryani | 260 | n`,
 "Tandoori": `
 Tandoori Chicken Full | 699 | n
 Tandoori Chicken Half | 370 | n

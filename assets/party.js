@@ -1,4 +1,4 @@
-/* The thali clock, the dining table and the wok. */
+/* The biryani handi, the thali clock, the dining table and the wok. */
 const CLOCK = ["Chicken Dum Biryani", "Paneer 65", "Chicken Noodles", "Dal Tadka", "Chicken Lollipop", "Butter Naan",
   "Egg Biryani", "Chicken 65", "Veg Fried Rice", "Butter Chicken", "Tandoori Chicken Half", "Kadai Paneer"]; /* 12 o'clock first */
 
@@ -44,6 +44,20 @@ function startParty({ $, el, rs, byName, partyOn, whatsapp, veg, add }) {
       c.animate([{ transform: "scale(.3)" }, { transform: `translate(${dx}px,${dy}px) rotate(${r / 2}deg)`, offset: .45, easing: "ease-in" }, { transform: `translate(${dx * 1.3}px,${dy + 330}px) rotate(${r}deg)`, opacity: 0 }], { duration: 1200, easing: "ease-out" }).onfinish = () => c.remove();
     }
   }
+
+  /* Handi: the lid lifts on the biryani you choose */
+  const biryanis = MENU.find(s => s.title === "Biryanis").items;
+  function serve(d) {
+    const h = $("handi"); h.classList.remove("open"); void h.offsetWidth; h.classList.add("open");
+    $("hpot").innerHTML = art(d, true);
+    [...$("hpick").children].forEach((b, i) => b.setAttribute("aria-pressed", biryanis[i] === d));
+    const a = el("button", "", d.soldOut ? "Sold out" : "Add"); a.type = "button"; a.disabled = d.soldOut;
+    a.setAttribute("aria-label", "Add " + d.name);
+    a.onclick = () => { add([d.name]); burst(a); };
+    $("hsay").replaceChildren(el("span", "", d.name), el("b", "", rs(d.price)), a);
+  }
+  biryanis.forEach(d => { const b = el("button", "", d.name.replace(/ ?Biryani/, "")); b.type = "button"; b.onclick = () => serve(d); $("hpick").append(b); });
+  serve(byName.get("Chicken Dum Biryani"));
 
   if (partyOn) {
     $("event").hidden = $("party").hidden = false;
