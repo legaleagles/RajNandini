@@ -113,7 +113,7 @@ function startParty({ $, el, rs, byName, partyOn, whatsapp, veg, add }) {
         btn.onclick = () => { add([p.name]); burst(btn); };
       } else {
         btn.textContent = "Ask for a price on WhatsApp";
-        btn.onclick = () => whatsapp(`${SHOP.demo ? "[Demo] " : ""}Hello ${SHOP.name}, what is the price of a ${type === "v" ? "veg" : "chicken dum"} biryani handi for ${n} people on 31 December?`);
+        btn.onclick = () => whatsapp(`${SHOP.demo ? "[Demo] " : ""}Hello ${SHOP.name}, what is the price of a ${type === "v" ? "veg" : "chicken dum"} biryani handi for ${n} people on 31 December?`, "ask");
       }
       if (p.handi) box.append(el("p", "small", PARTY.handiNote));
       box.append(btn);

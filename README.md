@@ -3,6 +3,7 @@
 Menu and WhatsApp ordering website. Plain HTML, CSS and JavaScript, no build step.
 
 - `index.html`: menu and order page
+- `assets/count.js`: visitor and order counts (numbers only). Tap the small chilli and handi at the bottom of the page three times to see them
 - `tables.html`: prints a QR card for each table
 - `assets/menu.js`: **the only file to edit** for prices, dishes, sold-out items and shop details
 

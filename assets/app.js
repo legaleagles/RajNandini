@@ -163,9 +163,9 @@ $("form").onsubmit = e => {
     "*Total: " + rs(total()) + "*",
     ...(v("note") ? ["Note: " + v("note")] : [])
   ].join("\n");
-  whatsapp(msg);
+  whatsapp(msg, "order");
 };
-function whatsapp(msg) { open("https://wa.me/" + SHOP.whatsapp + "?text=" + encodeURIComponent(msg), "_blank", "noopener"); }
+function whatsapp(msg, kind) { dispatchEvent(new CustomEvent("shop", { detail: kind })); open("https://wa.me/" + SHOP.whatsapp + "?text=" + encodeURIComponent(msg), "_blank", "noopener"); }
 
 /* Shop details */
 $("hint").textContent = SHOP.whatsapp
