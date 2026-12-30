@@ -92,6 +92,8 @@ legend{font-weight:600;padding:0;margin-bottom:6px}
 .mode input:focus-visible+span{outline:3px solid var(--mirchi)}
 .field{display:block;font-weight:600;margin-bottom:12px}
 .field input{display:block;width:100%;height:48px;border:2px solid var(--wood);border-radius:0;padding:0 12px;margin-top:3px;font-weight:400;background:#fff}
+.field input[type=datetime-local]{appearance:none;-webkit-appearance:none;text-align:left;min-width:0;cursor:pointer}
+.field input::-webkit-date-and-time-value{text-align:left}
 .err{color:var(--mirchi);font-weight:600}
 .err:not(:empty){margin-bottom:10px}
 .send{width:100%;height:56px;border:0;background:var(--leaf);color:#fff;font-weight:700;font-size:20px}

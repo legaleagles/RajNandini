@@ -7,6 +7,8 @@ const SHOP = {
   whatsapp: "919052717222",      // order number with 91 in front, digits only, e.g. "919876543210"
   phone: "919052717222",         // number for calls and catering, same format
   timings: "12 noon to 11:30 pm",       // e.g. "11 am to 11 pm, all days"
+  opens: "12:00",    // pickup times allowed, 24-hour clock
+  closes: "23:30",
   address: "Plot no. 402, Surekha Enclave, APR Nagar, Patancheru",
   mapLink: "https://www.google.com/maps/search/?api=1&query=17.5431753%2C78.2726115&query_place_id=ChIJK4TlwAnzyzsRPDn3mwb_5Cs"        // Google Maps share link
 };

@@ -126,16 +126,37 @@ $("bar").onclick = () => { lines(); $("err").textContent = ""; $("ticket").showM
 $("close").onclick = () => $("ticket").close();
 $("ticket").onclick = e => { if (e.target === $("ticket")) $("ticket").close(); };
 
+/* Pickup day and time */
+const pad = n => String(n).padStart(2, "0");
+const stamp = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+const clock = t => { const [h, m] = t.split(":").map(Number); return `${h % 12 || 12}${m ? ":" + pad(m) : ""} ${h < 12 ? "am" : h === 12 && !m ? "noon" : "pm"}`; };
+$("time").min = stamp(new Date());
+$("time").max = stamp(new Date(Date.now() + 60 * 864e5));
+$("time").onclick = () => { try { $("time").showPicker(); } catch {} };
+$("time").onchange = () => { $("err").textContent = $("time").value ? pickupError() : ""; };
+function pickupError() {
+  const t = $("time").value;
+  if (!t) return "Choose the pickup day and time.";
+  if (t < stamp(new Date())) return "That time has passed. Choose a later time.";
+  const at = t.slice(11, 16);
+  return at < SHOP.opens || at > SHOP.closes ? `Choose a time between ${clock(SHOP.opens)} and ${clock(SHOP.closes)}.` : "";
+}
+function pickupText() {
+  const t = $("time").value, d = new Date(t);
+  const day = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][d.getDay()], month = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][d.getMonth()];
+  return `${day} ${d.getDate()} ${month}, ${clock(t.slice(11, 16))}`;
+}
+
 $("form").onsubmit = e => {
   e.preventDefault();
   const v = id => $(id).value.trim(), dine = mode() === "Dine-in";
   const missing = dine && !v("table") ? ["table", "Enter your table number."]
-    : !dine && !v("time") ? ["time", partyOn ? "Enter the pickup day and time." : "Enter a pickup time."]
+    : !dine && pickupError() ? ["time", pickupError()]
     : !v("name") ? ["name", "Enter your name."] : null;
   if (missing) { $("err").textContent = missing[1]; $(missing[0]).focus(); return; }
   const msg = [
     (SHOP.demo ? "[Demo] " : "") + "*Order for " + SHOP.name + "*",
-    dine ? "Dine-in, table " + v("table") : "Pickup at " + v("time"),
+    dine ? "Dine-in, table " + v("table") : "Pickup: " + pickupText(),
     "Name: " + v("name"), "",
     ...[...cart].flatMap(([n, q]) => { const d = byName.get(n);
       return [`${q} x ${n} = ${rs(d.price * q)}`, ...(d.inside ? [`   (each pack: ${d.inside})`] : [])]; }), "",
@@ -166,7 +187,6 @@ if (t) {
   $("tableTag").hidden = false; $("tableTag").textContent = "You are at table " + t;
   document.querySelector("[value=Dine-in]").checked = true; $("table").value = t;
 }
-if (partyOn) { $("timeF").firstChild.textContent = "Pickup day and time"; $("time").placeholder = "For example, 31 Dec, 8:30 pm"; }
 showMode(); sums(); spy();
 startParty({ $, el, rs, byName, partyOn, whatsapp,
   veg: () => $("vegOnly").checked,
