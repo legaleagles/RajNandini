@@ -6,6 +6,7 @@ Menu and WhatsApp ordering website. Plain HTML, CSS and JavaScript, no build ste
 - `tables.html`: prints a QR card for each table
 - `assets/menu.js`: **the only file to edit** for prices, dishes, sold-out items and shop details
 
+- `assets/name.svg`: the shop name, with Ganesha as the "j". For the website only, not for flyers or parcels
 - `assets/art.js`: draws each dish from its name and section
 - `assets/party.js`: the biryani handi, the thali clock, the dining table and the wok
 
