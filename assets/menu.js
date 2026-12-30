@@ -11,6 +11,37 @@ const SHOP = {
   mapLink: ""        // Google Maps share link
 };
 
+/* 31 December packages. They switch off by themselves at "until" (India time).
+   "items" uses dish names exactly as in the menu below, with the quantity.
+   The website works out the usual price from the menu and shows the saving.
+   price: null shows "Ask for a price" instead. */
+const PARTY = {
+  until: "2027-01-01T01:00:00+05:30",
+  handiNote: "Please order handis by 5 pm on 31 December.",
+  packs: [
+    { name: "Midnight for Two", serves: 2, type: "n", price: 449,
+      items: { "Chicken 65": 1, "Chicken Dum Biryani": 2 } },
+    { name: "Family Countdown", serves: 4, type: "n", price: 1049,
+      items: { "Chicken Manchurian": 1, "Tandoori Chicken Half": 1, "Chicken Dum Biryani": 4 } },
+    { name: "Full Gang Feast", serves: 8, type: "n", price: 2149,
+      items: { "Tandoori Chicken Full": 1, "Chicken Lollipop": 1, "Chicken Majestic": 1, "Chicken Noodles": 2, "Chicken Dum Biryani": 6 } },
+    { name: "Party Handi 10", serves: 10, type: "n", price: 1349, handi: true, items: { "Chicken Dum Biryani": 10 } },
+    { name: "Party Handi 20", serves: 20, type: "n", price: 2669, handi: true, items: { "Chicken Dum Biryani": 20 } },
+    { name: "Party Handi 30", serves: 30, type: "n", price: 3990, handi: true, items: { "Chicken Dum Biryani": 30 } },
+    { name: "Party Handi 50", serves: 50, type: "n", price: 6649, handi: true, items: { "Chicken Dum Biryani": 50 } },
+    { name: "Green Midnight for Two", serves: 2, type: "v", price: 469,
+      items: { "Paneer 65": 1, "Veg Biryani": 2 } },
+    { name: "Green Family Countdown", serves: 4, type: "v", price: 1139,
+      items: { "Paneer 65": 1, "Gobi Manchurian": 1, "Veg Biryani": 2, "Veg Fried Rice": 1, "Paneer Butter Masala": 1, "Butter Naan": 4 } },
+    { name: "Green Gang Feast", serves: 8, type: "v", price: 1929,
+      items: { "Paneer Majestic": 1, "Gobi 65": 1, "Veg Manchurian": 1, "Veg Biryani": 5, "Veg Noodles": 2, "Paneer Butter Masala": 1, "Butter Naan": 6 } },
+    { name: "Green Handi 10", serves: 10, type: "v", price: null, handi: true, items: { "Veg Biryani": 10 } },
+    { name: "Green Handi 20", serves: 20, type: "v", price: null, handi: true, items: { "Veg Biryani": 20 } },
+    { name: "Green Handi 30", serves: 30, type: "v", price: null, handi: true, items: { "Veg Biryani": 30 } },
+    { name: "Green Handi 50", serves: 50, type: "v", price: null, handi: true, items: { "Veg Biryani": 50 } }
+  ]
+};
+
 /* One dish per line: name | price | type
    type: v = veg, e = egg, n = non-veg
    Add "| sold out" at the end of a line to mark it sold out. */
@@ -147,6 +178,6 @@ const MENU = Object.entries(MENU_TEXT).map(([title, text]) => ({
   id: title.toLowerCase().replace(/[^a-z]+/g, "-"),
   items: text.trim().split("\n").map(line => {
     const [name, price, type, flag] = line.split("|").map(s => s.trim());
-    return { name, price: Number(price), type, soldOut: flag === "sold out" };
+    return { name, price: Number(price), type, section: title, soldOut: flag === "sold out" };
   })
 }));

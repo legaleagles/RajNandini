@@ -3,7 +3,17 @@ const $ = id => document.getElementById(id);
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 const rs = n => "₹" + n.toLocaleString("en-IN");
 const TYPES = { v: "Veg", e: "Egg", n: "Non-veg" };
+document.body.insertAdjacentHTML("afterbegin", DEFS);
 const byName = new Map(MENU.flatMap(s => s.items).map(d => [d.name, d]));
+const partyOn = Date.now() < Date.parse(PARTY.until);
+if (partyOn) PARTY.packs.forEach(p => {
+  const dishes = Object.entries(p.items);
+  p.section = "Biryanis";
+  p.inside = dishes.map(([n, q]) => `${q} ${n}`).join(", ");
+  p.usual = dishes.reduce((t, [n, q]) => t + byName.get(n).price * q, 0);
+  p.soldOut = dishes.some(([n]) => byName.get(n).soldOut);
+  if (p.price) byName.set(p.name, p);
+});
 const KEY = "rajnandini-order";
 
 /* The order is remembered on this phone until it is sent. */
@@ -45,7 +55,11 @@ function row(d) {
   const li = el("li", "dish" + (d.soldOut ? " out" : ""));
   const m = el("i", "mark " + d.type); m.setAttribute("role", "img"); m.setAttribute("aria-label", TYPES[d.type]);
   const box = el("div", "qty"); box.dataset.dish = d.name; fillQty(box, d);
-  li.append(m, el("span", "nm", d.name), el("span", "pr", rs(d.price)), box);
+  const pic = el("span", "pic"); pic.innerHTML = art(d.items ? byName.get(Object.keys(d.items).find(n => n.includes("Biryani"))) : d);
+  const tx = el("div", "tx"), pr = el("span", "pr"); pr.append(m, rs(d.price));
+  tx.append(el("span", "nm", d.name));
+  if (d.inside) tx.append(el("span", "in", d.inside));
+  tx.append(pr); li.append(pic, tx, box);
   return li;
 }
 
@@ -116,19 +130,21 @@ $("form").onsubmit = e => {
   e.preventDefault();
   const v = id => $(id).value.trim(), dine = mode() === "Dine-in";
   const missing = dine && !v("table") ? ["table", "Enter your table number."]
-    : !dine && !v("time") ? ["time", "Enter a pickup time."]
+    : !dine && !v("time") ? ["time", partyOn ? "Enter the pickup day and time." : "Enter a pickup time."]
     : !v("name") ? ["name", "Enter your name."] : null;
   if (missing) { $("err").textContent = missing[1]; $(missing[0]).focus(); return; }
   const msg = [
     (SHOP.demo ? "[Demo] " : "") + "*Order for " + SHOP.name + "*",
     dine ? "Dine-in, table " + v("table") : "Pickup at " + v("time"),
     "Name: " + v("name"), "",
-    ...[...cart].map(([n, q]) => `${q} x ${n} = ${rs(byName.get(n).price * q)}`), "",
+    ...[...cart].flatMap(([n, q]) => { const d = byName.get(n);
+      return [`${q} x ${n} = ${rs(d.price * q)}`, ...(d.inside ? [`   (each pack: ${d.inside})`] : [])]; }), "",
     "*Total: " + rs(total()) + "*",
     ...(v("note") ? ["Note: " + v("note")] : [])
   ].join("\n");
-  open("https://wa.me/" + SHOP.whatsapp + "?text=" + encodeURIComponent(msg), "_blank", "noopener");
+  whatsapp(msg);
 };
+function whatsapp(msg) { open("https://wa.me/" + SHOP.whatsapp + "?text=" + encodeURIComponent(msg), "_blank", "noopener"); }
 
 /* Shop details */
 $("demo").hidden = !SHOP.demo;
@@ -147,5 +163,10 @@ if (t) {
   $("tableTag").hidden = false; $("tableTag").textContent = "You are at table " + t;
   document.querySelector("[value=Dine-in]").checked = true; $("table").value = t;
 }
+if (partyOn) { $("timeF").firstChild.textContent = "Pickup day and time"; $("time").placeholder = "For example, 31 Dec, 8:30 pm"; }
 showMode(); sums(); spy();
+startParty({ $, el, rs, byName, partyOn, whatsapp,
+  veg: () => $("vegOnly").checked,
+  add: names => { names.forEach(n => cart.set(n, Math.min(99, (cart.get(n) || 0) + 1))); save();
+    document.querySelectorAll(".qty").forEach(b => { if (names.includes(b.dataset.dish)) fillQty(b, byName.get(b.dataset.dish)); }); sums(); } });
 })();

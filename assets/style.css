@@ -17,12 +17,6 @@ button{cursor:pointer}
 :focus-visible{outline:3px solid var(--mirchi);outline-offset:2px}
 .demo{background:var(--wood);color:#fff;text-align:center;font-size:15px;padding:7px 16px}
 
-.board{background:var(--haldi);overflow:hidden}
-.board-in{max-width:1000px;margin:auto;padding:26px 20px 24px;position:relative}
-h1{font-size:clamp(46px,14vw,92px)}
-h1 span{display:block;color:var(--mirchi)}
-.board-text>p{max-width:34ch;margin-top:12px}
-.wok{display:block;width:210px;margin:12px -6px -4px auto}
 .table-tag{display:inline-block;background:var(--wood);color:#fff;font-weight:700;padding:4px 14px}
 
 .tools{position:sticky;top:0;z-index:5;background:#fff;border-bottom:2px solid var(--wood)}
@@ -44,8 +38,13 @@ main section{scroll-margin-top:120px;padding-top:34px}
 main h2{font-size:34px;margin-bottom:6px}
 .dishes{list-style:none;margin:0;padding:0}
 .dish{display:flex;align-items:center;gap:12px;min-height:64px;border-bottom:1px solid var(--line);padding:8px 0}
-.dish .nm{flex:1;min-width:0;font-weight:600;line-height:1.25}
-.dish .pr{font-weight:700}
+.dish .pic{flex:none;width:68px}
+.pic svg,.bowl svg{display:block;width:100%;height:auto;overflow:visible}
+.dish .tx{flex:1;min-width:0}
+.dish .nm{display:block;font-weight:600;line-height:1.2}
+.dish .pr{display:flex;align-items:center;gap:8px;font-weight:700;margin-top:3px}
+.dish .in{display:block;font-size:15px;line-height:1.3;color:var(--soft)}
+.dish.out .pic{filter:grayscale(1);opacity:.5}
 .dish.out .nm,.dish.out .pr{color:var(--soft);font-weight:400}
 .mark{flex:none;width:17px;height:17px;border:2px solid var(--leaf);display:inline-grid;place-items:center;background:#fff}
 .mark::after{content:"";width:7px;height:7px;border-radius:50%;background:var(--leaf)}
@@ -97,11 +96,70 @@ legend{font-weight:600;padding:0;margin-bottom:6px}
 .send{width:100%;height:56px;border:0;background:var(--leaf);color:#fff;font-weight:700;font-size:20px}
 .hint{font-size:16px;color:var(--soft);margin-top:10px}
 
+/* 31 December */
+@font-face{font-family:AnekTe;src:url(fonts/telugu.woff2) format("woff2");font-weight:100 800;font-display:swap}
+.wrap{max-width:1000px;margin:auto}
+.night{background:#1D1547;color:#fff;text-align:center;padding:28px 20px 36px;overflow:hidden}
+.night h1{font-size:clamp(40px,11.500vw,76px);color:var(--haldi)}
+.night h1 span{color:#fff}
+.te{font:600 22px/1.3 AnekTe,sans-serif;margin-top:8px}
+.night h2{font-size:clamp(30px,8vw,46px);margin:18px 0 8px}
+.night #event>p:not(.left){max-width:34ch;margin:auto}
+.clock{width:min(100%,440px);aspect-ratio:1;margin:16px auto 6px;position:relative}
+.clock svg{display:block;width:100%;height:100%}
+.clock>svg{position:absolute;inset:0;pointer-events:none}
+.clock .plate{position:absolute;inset:0}
+.clock .bowl{position:absolute;width:21%;height:21%;padding:0;border:0;background:none;transform:translate(-50%,-50%);border-radius:50%}
+.clock .bowl.on{box-shadow:0 0 0 4px var(--haldi)}
+.left{font:700 21px/1.3 Mukta,sans-serif;font-variant-numeric:tabular-nums;color:var(--haldi)}
+.pickd{display:flex;justify-content:center;align-items:center;gap:14px;min-height:48px;font-weight:600}
+.pickd button{background:none;border:2px solid var(--haldi);color:var(--haldi);height:44px;padding:0 16px;font-weight:700}
+.go{display:block;max-width:360px;margin:20px auto 0;background:var(--mirchi);color:#fff;text-decoration:none;font-weight:700;font-size:21px;padding:13px}
+.night :focus-visible{outline-color:#fff}
+
+.party{background:var(--haldi);padding:36px 20px;scroll-margin-top:0}
+.party h2,.toss h2{font-size:clamp(32px,8.500vw,46px);margin-bottom:8px}
+#tableArt{max-width:400px;margin:10px auto}
+#tableArt svg{display:block;width:100%;overflow:visible}
+.chair{animation:sit .3s backwards}
+@keyframes sit{from{opacity:0;transform:scale(1.25)}}
+#sizes{display:grid;grid-template-columns:repeat(7,1fr)}
+#sizes input{position:absolute;opacity:0}
+#sizes span{display:grid;place-items:center;height:50px;border:2px solid var(--wood);margin-left:-2px;font-weight:700;font-size:20px;background:#fff;cursor:pointer}
+#sizes label:first-child span{margin-left:0}
+#sizes input:checked+span{background:var(--wood);color:#fff}
+#sizes input:focus-visible+span{outline:3px solid var(--mirchi);position:relative}
+.party .mode span{background:#fff}
+.party .mode input:checked+span{background:var(--wood);color:#fff}
+.pack{background:#fff;padding:18px;border:2px solid var(--wood)}
+.pack h3{font:400 29px/1.1 Shrikhand,serif;margin:0 0 8px}
+.pack ul{margin:0 0 10px;padding:0;list-style:none}
+.pack li{display:flex;align-items:center;gap:10px;font-weight:600;padding:3px 0}
+.pack li svg{width:42px;flex:none}
+.pack .cost{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px}
+.pack .cost b{font-size:36px;line-height:1.1}
+.pack .cost s{color:var(--soft)}
+.pack .save{background:var(--leaf);color:#fff;font-weight:700;padding:1px 9px}
+.pack .small{font-size:16px;margin-top:4px}
+.big{width:100%;min-height:54px;border:0;background:var(--mirchi);color:#fff;font-weight:700;font-size:20px;margin-top:12px}
+
+.toss{padding:36px 20px;text-align:center;border-bottom:2px solid var(--wood);overflow:hidden}
+.wokbtn{border:0;background:none;padding:0;width:280px;position:relative;display:block;margin:0 auto}
+.wokbtn .wok{display:block;width:100%;overflow:visible}
+.wokbtn .wok .pan{transform-origin:80% 50%}
+.wokbtn.go2 .pan{animation:toss .7s ease-in-out}
+@keyframes toss{25%{transform:rotate(9deg) translateY(8px)}55%{transform:rotate(-10deg) translateY(-14px)}}
+.flying{position:absolute;inset:0}
+.flying svg{position:absolute;width:74px;height:74px;top:28px}
+.tossed ul{list-style:none;margin:6px auto 0;padding:0;max-width:420px;text-align:left}
+.tossed .big{max-width:420px}
+.chilli{position:fixed;z-index:20;width:34px;pointer-events:none}
+
 @media(min-width:760px){
- .board-in{padding:44px 20px 36px;min-height:330px}
- .wok{position:absolute;right:20px;bottom:18px;width:330px;margin:0}
+ .party-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+
  .dishes{display:grid;grid-template-columns:1fr 1fr;column-gap:48px}
  .info-in{grid-template-columns:1fr 1fr}
  dialog{margin:auto}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}dialog[open]{animation:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}dialog[open],.chair,.wokbtn.go2 .pan{animation:none}}
